@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSA Криптосистема - Лабораторна робота №6</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>RSA Криптосистема</h1>
+
+      <!-- Генерація ключів -->
+      <section class="section">
+        <h2>1. Генерація ключів</h2>
+        <div class="input-group">
+          <label for="pInput">Просте число p:</label>
+          <input type="text" id="pInput" placeholder="Наприклад: 61" />
+        </div>
+        <div class="input-group">
+          <label for="qInput">Просте число q:</label>
+          <input type="text" id="qInput" placeholder="Наприклад: 53" />
+        </div>
+        <div class="input-group">
+          <label for="eInput">Відкрита експонента e (опційно):</label>
+          <input
+            type="text"
+            id="eInput"
+            placeholder="Автоматично, якщо порожнє"
+          />
+          <button id="autoEButton">Auto e</button>
+        </div>
+        <div class="input-group">
+          <button id="generateKeysButton">Generate Keys</button>
+        </div>
+        <div class="keys-display">
+          <div class="key-block">
+            <h3>Public Key (e, N):</h3>
+            <textarea id="publicKeyDisplay" readonly></textarea>
+          </div>
+          <div class="key-block">
+            <h3>Private Key (d, N):</h3>
+            <textarea id="privateKeyDisplay" readonly></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- JSON ввід -->
+      <section class="section">
+        <h2>2. JSON ввід</h2>
+        <textarea
+          id="jsonInput"
+          placeholder='Для шифрування: {"message": "Привіт світ!"}&#10;Для дешифрування: {"cipher": [...], "publicKey": {...}, "privateKey": {...}}'
+        ></textarea>
+      </section>
+
+      <!-- Кнопки операцій -->
+      <section class="section">
+        <h2>3. Операції</h2>
+        <div class="button-group">
+          <button id="encryptButton">Encrypt</button>
+          <button id="decryptButton">Decrypt</button>
+        </div>
+      </section>
+
+      <!-- JSON вивід -->
+      <section class="section">
+        <h2>4. JSON вивід</h2>
+        <textarea id="jsonOutput" readonly></textarea>
+      </section>
+
+      <!-- Інформація про помилки -->
+      <div id="errorMessage" class="error-message"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
